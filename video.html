@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video 1 Menit - Portofolio Siti Asiah</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Video Page Specific Styles */
+    .video-page {
+      width: 100%;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      animation: fadeInPage 0.6s ease;
+    }
+
+    @keyframes fadeInPage {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .video-header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      color: var(--text);
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      border-radius: 18px;
+      background: rgba(124, 108, 255, 0.15);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(124, 108, 255, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .back-button:hover {
+      background: rgba(124, 108, 255, 0.25);
+      box-shadow: 0 10px 25px rgba(124, 108, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .back-button::before {
+      content: '←';
+      margin-right: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .video-container-wrapper {
+      display: flex;
+      justify-content: center;
+      animation: fadeInVideo 0.7s ease 0.2s both;
+    }
+
+    @keyframes fadeInVideo {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(124, 108, 255, 0.2);
+      box-shadow: 0 20px 60px rgba(124, 108, 255, 0.15),
+                  0 0 40px rgba(255, 105, 180, 0.08);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .video-frame:hover {
+      border-color: rgba(124, 108, 255, 0.4);
+      box-shadow: 0 28px 80px rgba(124, 108, 255, 0.2),
+                  0 0 50px rgba(255, 105, 180, 0.12);
+    }
+
+    .video-aspect {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .video-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .video-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .video-page {
+        padding: 1.5rem 1rem;
+        gap: 1.5rem;
+      }
+
+      .video-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .video-header h1 {
+        width: 100%;
+      }
+
+      .back-button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .video-frame {
+        border-radius: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .video-page {
+        padding: 1rem 0.75rem;
+        gap: 1.2rem;
+      }
+
+      .video-header {
+        gap: 0.8rem;
+      }
+
+      .video-header h1 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+      }
+
+      .back-button {
+        padding: 0.65rem 1rem;
+        font-size: 0.85rem;
+        border-radius: 14px;
+      }
+
+      .back-button::before {
+        margin-right: 0.4rem;
+      }
+
+      .video-frame {
+        border-radius: 14px;
+        box-shadow: 0 12px 40px rgba(124, 108, 255, 0.1),
+                    0 0 30px rgba(255, 105, 180, 0.05);
+      }
+
+      .video-title {
+        font-size: clamp(1.2rem, 4vw, 1.6rem);
+      }
+
+      .video-description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="video-page">
+      <div class="video-header">
+        <h1>🎥 Video 1 Menit</h1>
+        <a href="index.html" class="back-button">Kembali</a>
+      </div>
+
+      <div class="video-container-wrapper">
+        <div class="video-frame">
+          <div class="video-aspect">
+            <iframe
+              src="https://www.youtube.com/embed/M-U1Jdy5PEc"
+              title="Perkenalan Diri"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-info">
+        <h2 class="video-title">Perkenalan Diri</h2>
+        <p class="video-description">
+          Video singkat untuk memperkenalkan diri, passion, dan keahlian saya sebagai Frontend Developer. 
+          Tonton untuk mengenal lebih lanjut tentang perjalanan saya dalam dunia web development.
+        </p>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>© 2026 Siti Asiah</p>
+    </footer>
+  </div>
+</body>
+</html>

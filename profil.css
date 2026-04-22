@@ -1,0 +1,464 @@
+/* ================================================
+   PROFIL PAGE — Clean Card Layout
+   ================================================ */
+
+/* Page Container */
+.profile-page {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* Back Link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(124, 108, 255, 0.08);
+  border: 1px solid rgba(124, 108, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-5px);
+  background: rgba(124, 108, 255, 0.14);
+  box-shadow: 0 0 16px rgba(124, 108, 255, 0.15);
+}
+
+.back-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.back-link:hover .back-arrow {
+  transform: translateX(-3px);
+}
+
+/* ================================================
+   Hero Card — Profile Header
+   ================================================ */
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+}
+
+.hero-photo {
+  flex-shrink: 0;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(124, 108, 255, 0.35), rgba(255, 126, 179, 0.3));
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+}
+
+.hero-photo span {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-role {
+  margin: 0 0 0.3rem;
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-name {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.hero-bio {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Skill Tags */
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag {
+  padding: 0.3rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(124, 108, 255, 0.1);
+  border: 1px solid rgba(124, 108, 255, 0.2);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ================================================
+   Cards Grid
+   ================================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* ================================================
+   Info Card — Universal Card Style
+   ================================================ */
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover glow border */
+.info-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent), #ff7eb3);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.info-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 16px 40px rgba(124, 108, 255, 0.18),
+              0 0 20px rgba(255, 126, 179, 0.1);
+  border-color: transparent;
+}
+
+.info-card:hover::before {
+  opacity: 1;
+}
+
+/* Card Icon */
+.card-icon {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Card Heading */
+.card-heading {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* Card Text */
+.card-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card Entry (Pendidikan / Pengalaman) */
+.card-entry {
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--accent);
+}
+
+.card-entry strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.92rem;
+  margin-bottom: 0.2rem;
+}
+
+.card-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ================================================
+   Contact Rows
+   ================================================ */
+.contact-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.contact-label {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 70px;
+}
+
+.contact-value {
+  color: var(--text);
+  word-break: break-word;
+}
+
+.contact-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: #ff7eb3;
+  text-decoration: underline;
+}
+
+/* ================================================
+   Skill List
+   ================================================ */
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-list li {
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.skill-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0.6rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ================================================
+   Download Buttons
+   ================================================ */
+.download-buttons {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.dl-btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.dl-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.dl-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 14px rgba(124, 108, 255, 0.35);
+}
+
+.dl-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.dl-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+
+/* Tablet — 2 columns */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-card {
+    gap: 1.5rem;
+    padding: 1.75rem;
+  }
+}
+
+/* Mobile — 1 column */
+@media (max-width: 640px) {
+  .profile-page {
+    padding: 1.25rem 0.85rem 2rem;
+  }
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 22px;
+    gap: 1rem;
+  }
+  .hero-photo {
+    width: 100px;
+    height: 100px;
+  }
+  .hero-photo span {
+    font-size: 2rem;
+  }
+  .hero-name {
+    font-size: 1.65rem;
+  }
+  .hero-bio {
+    font-size: 0.88rem;
+  }
+  .hero-tags {
+    justify-content: center;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .info-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+  .back-link {
+    font-size: 0.88rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .download-buttons {
+    flex-direction: column;
+  }
+}
+
+/* Small phone */
+@media (max-width: 480px) {
+  .profile-page {
+    padding: 1rem 0.6rem 1.5rem;
+  }
+  .hero-card {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+  .hero-photo {
+    width: 85px;
+    height: 85px;
+  }
+  .hero-name {
+    font-size: 1.45rem;
+  }
+  .info-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  .card-heading {
+    font-size: 1rem;
+  }
+  .card-text,
+  .card-entry p {
+    font-size: 0.84rem;
+  }
+  .contact-row {
+    font-size: 0.84rem;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .contact-label {
+    min-width: unset;
+  }
+}
+
+/* Very small */
+@media (max-width: 360px) {
+  .hero-card {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  .hero-photo {
+    width: 72px;
+    height: 72px;
+  }
+  .hero-name {
+    font-size: 1.3rem;
+  }
+  .info-card {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+}
